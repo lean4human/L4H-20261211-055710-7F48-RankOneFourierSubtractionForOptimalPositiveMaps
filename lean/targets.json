@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055710-7F48-RankOneFourierSubtractionForOptimalPositiveMaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n,k$ with $1\\le k<n$ and $d=\\gcd(n,k)\\ge 2$, the positive map $\\tau_{n,k}$ is known to be nonoptimal. The conjecture asserts that for every such pair there exist complex coefficients $\\alpha_1,\\ldots,\\alpha_{d-1}$ with $\\sum_{r=1}^{d-1}|\\alpha_r|^2=1$ and a real subtraction parameter $\\lambda_v$ with $0\\le\\lambda_v\\le n-k$. For\n$$\nv=\\sum_{r=1}^{d-1}\\alpha_r v_r,\n$$\nthe term $\\lambda_v H_v$ is completely positive and the residual map $\\tau_{n,k}-\\lambda_v H_v$ is optimal. The subtraction parameter may depend on the chosen coefficients.",
+          "title": "Bera, Sarbicki and Chruściński’s fourth conjecture on rank-one subtraction",
+          "value": "Asks whether subtracting a single projector term with a bounded coefficient can always make the residual map optimal among positive maps, by ruling out any further nonzero completely positive subtraction."
+        },
+        "zh": {
+          "statement": "对任意满足 $1\\le k<n$ 且 $d=\\gcd(n,k)\\ge 2$ 的整数 $n,k$，正映射 $\\tau_{n,k}$ 已知并非最优。原猜想断言，对每一组这样的参数，存在复系数 $\\alpha_1,\\ldots,\\alpha_{d-1}$ 满足 $\\sum_{r=1}^{d-1}|\\alpha_r|^2=1$，以及实减除参数 $\\lambda_v$ 满足 $0\\le\\lambda_v\\le n-k$。令\n$$\nv=\\sum_{r=1}^{d-1}\\alpha_r v_r,\n$$\n则减除项 $\\lambda_v H_v$ 完全正，且余映射 $\\tau_{n,k}-\\lambda_v H_v$ 最优。减除参数可以依赖所选系数。",
+          "title": "Bera、Sarbicki 和 Chruściński 关于秩一减除的第四个猜想",
+          "value": "询问是否总能减去一个系数有界的秩一投影逐项乘积项，使余映射保持正性且无法再减去任何非零完全正映射。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anindita Bera",
+          "Gniewomir Sarbicki",
+          "Dariusz Chruściński"
+        ],
+        "locator": "Page ten, conclusions, Conjecture Four. The introduction on pages one and two defines optimality, the map and the subtraction in Equations Three through Eight.",
+        "path": "README.md",
+        "prior_credit": "Bera, Sarbicki and Chruściński proposed the rank-one optimization in this preprint. The introduction credits their earlier paper, listed as reference thirty-one, for the nonoptimality of the original map when the greatest common divisor exceeds one.",
+        "revision": "dea5fc3c301d8f685b3ff55e90af2268cf6f0ffe",
+        "sha256": "fa7f2ac74b7c025d6ea28d8323014e52932fad04f1237f616aac5dc8568683db"
+      },
+      "state": "preparing",
+      "target_digest": "eaafe4ed0473f2516ef57043706aa52f968805fd56d0b03bb0c1ac785654e9bd"
+    }
+  }
 }
