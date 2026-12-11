@@ -24,6 +24,30 @@
           "value": "询问是否总能减去一个系数有界的秩一投影逐项乘积项，使余映射保持正性且无法再减去任何非零完全正映射。"
         }
       },
+      "review": {
+        "boundary_cases": "The outer hypotheses ensure a nonzero dimension and at least one Fourier mode. The scalar interval is closed. The nonoptimality of the original map excludes zero as a successful optimizing choice.",
+        "correspondence": {
+          "conclusion": "For each admissible pair there must be a suitable choice of direction and scalar whose scaled Hadamard map is completely positive and whose subtraction yields an optimal positive map.",
+          "correspondence": "Diagonal conjugation gives the entrywise projector map. The frequency in the paper’s root of unity reduces to the Fourier phase in the target. The finite cyclic successor agrees with Equations Three through Five.",
+          "definitions": "Pages one and two give the main map, cyclic shift, projector, Fourier modes and optimization criterion. The target makes the standard block test for complete positivity explicit.",
+          "hypotheses": "The second parameter is at least one and less than the dimension, and their greatest common divisor is at least two. Coefficients are complex and normalized. The real subtraction parameter is nonnegative and at most the dimension minus the second parameter.",
+          "reviewer": "site-review-a2Sud-40Ey7_cRTDRIctWM3PeAp_cfXaWTLVzUwOAPs",
+          "scope": "The target is the fourth conjecture as posed in 2023. The equal-modulus threshold formulas and the final extremality questions are separate statements.",
+          "source_statement": "Conjecture Four on page ten of the first preprint version states the nonoptimality of the original positive map and asks for optimization by a suitable rank-one Hadamard subtraction from the normalized Fourier span."
+        },
+        "dependencies": "The proposition imports Mathlib for matrices, finite indices, linear maps, complex exponentials and positive semidefiniteness. Its definitions of the original map, amplification and optimality are internal.",
+        "domains": "Dimension and shift parameters are natural numbers because of their given integer bounds. Matrix entries and coefficients are complex, the subtraction parameter is real, and the block count ranges over positive integers.",
+        "evidence": {
+          "audit_sha256": "a800a27ba18e00296033ba6d3d4b9f95a6a506b046bf3c964ebbb3e38e46cc01",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce1e916589d4cb7267652fc213d8753c1e8bce4cf1773367be6077890e7bc0e5"
+        },
+        "nonvacuity": "The pair with size four and shift parameter two satisfies the outer premises. A normalized one-mode direction and a positive scalar interval are available for every admissible pair.",
+        "preparer": "site-publication-dea5fc3c301d8f685b3ff55e90af2268cf6f0ffe",
+        "reviewer": "site-review-a2Sud-40Ey7_cRTDRIctWM3PeAp_cfXaWTLVzUwOAPs",
+        "source_sha256": "fa7f2ac74b7c025d6ea28d8323014e52932fad04f1237f616aac5dc8568683db",
+        "target_digest": "eaafe4ed0473f2516ef57043706aa52f968805fd56d0b03bb0c1ac785654e9bd"
+      },
       "source": {
         "authors": [
           "Anindita Bera",
@@ -36,7 +60,7 @@
         "revision": "dea5fc3c301d8f685b3ff55e90af2268cf6f0ffe",
         "sha256": "fa7f2ac74b7c025d6ea28d8323014e52932fad04f1237f616aac5dc8568683db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eaafe4ed0473f2516ef57043706aa52f968805fd56d0b03bb0c1ac785654e9bd"
     }
   }
