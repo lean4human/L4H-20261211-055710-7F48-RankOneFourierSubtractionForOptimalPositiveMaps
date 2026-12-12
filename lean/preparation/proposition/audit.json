@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds imply a positive dimension, so the nonzero-dimension instance follows from the source range.",
+      "clause": "parameter-domain",
+      "conclusion": "The parameter tests delimit precisely the pairs for which the optimization assertion must hold.",
+      "definitions": "The local dimension divisor uses the natural-number greatest common divisor on the two parameters.",
+      "dependencies": "The argument uses the paper’s parameter range on page one and the divisor condition on page ten.",
+      "hypotheses": "The shift count is at least one and strictly less than the dimension, and the divisor is at least two.",
+      "nonvacuity": "Dimension four with shift count two is admissible and begins the one-mode case.",
+      "quantifiers": "The universal quantifiers over the matrix size and shift count precede all choices of witnesses.",
+      "scope_and_credit": "Conjecture Four uses all admissible divisors starting at two, as stated by the three original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last standard basis vector shifts to the first, and the shift count one gives a single summand.",
+      "clause": "base-map",
+      "conclusion": "The map is the sum of the weighted diagonal part and the shifted diagonal parts, followed by subtraction of the input.",
+      "definitions": "Diagonal extraction followed by diagonal insertion gives the projection, and cyclic successor gives the shift.",
+      "dependencies": "Equations Three through Five fix the shift direction, the diagonal map and the signs of all three terms.",
+      "hypotheses": "The matrix indices range over one full period and the shift sum includes every integer from one to the shift count.",
+      "nonvacuity": "The parameter hypotheses ensure a nonempty index set for both the matrices and the shift sum.",
+      "quantifiers": "For each admissible dimension and shift count the same definition applies to every complex input matrix.",
+      "scope_and_credit": "The map family is the one used by Bera, Sarbicki and Chruściński throughout the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjunction includes greatest common divisor two and excludes the coprime regime.",
+      "clause": "original-map-status",
+      "conclusion": "The original map is positive and fails optimality, as asserted in the opening of Conjecture Four.",
+      "definitions": "Positivity is preservation of positive semidefiniteness and optimality uses all completely positive subtractions.",
+      "dependencies": "Page one introduces the family as positive and page two credits reference thirty-one for the nonoptimality range.",
+      "hypotheses": "The dimension and shift count have greatest common divisor at least two for both facts.",
+      "nonvacuity": "The allowed parameter range is inhabited, and the original map remains a distinct term from the residual.",
+      "quantifiers": "The two facts about the original map hold for each admissible pair, outside the existential quantifiers.",
+      "scope_and_credit": "The earlier map classification and the optimization conjecture have separate source locations and the same three authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coordinate has constant phase one and the last coordinate is dimension minus one.",
+      "clause": "fourier-vectors",
+      "conclusion": "Each vector agrees coordinatewise with Equation Seven, which gives the orthonormal vectors used for subtraction.",
+      "definitions": "The primitive root of order equal to the dimension gives the exponent after cancellation of that dimension.",
+      "dependencies": "The orthonormal family comes from Equation Seven. The frozen target computes its coordinates directly.",
+      "hypotheses": "The divisor divides the dimension and is at least two, so the phases have positive period and the mode set is inhabited.",
+      "nonvacuity": "For divisor two the mode family contains exactly the alternating vector of Equation Nine.",
+      "quantifiers": "The Fourier mode ranges from one through divisor minus one and the coordinate ranges over the full dimension.",
+      "scope_and_credit": "The frequency range and normalization are those attached to the projector in the original preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At divisor two the single coefficient has modulus one, and its phase leaves the projector unchanged.",
+      "clause": "normalized-direction",
+      "conclusion": "The chosen vector is the normalized Fourier combination specified in the conjecture and in Equation Eight.",
+      "definitions": "The sums are over the same modes and combine their coordinates with ordinary complex multiplication.",
+      "dependencies": "Equation Seven supplies the orthonormal family, so the coefficient normalization supplies unit vector norm.",
+      "hypotheses": "The sum of squared complex norms equals one, and the chosen scalar is real and lies in the stated interval.",
+      "nonvacuity": "A single mode with coefficient one establishes that the direction domain is inhabited at each admissible pair.",
+      "quantifiers": "For each admissible pair, the complex coefficient family is existentially chosen before the real scalar.",
+      "scope_and_credit": "Conjecture Four chooses a suitable direction, with no equal-modulus or fixed-pole requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate makes the corresponding row and column factors zero without changing the rank of the projector.",
+      "clause": "rank-one-hadamard-map",
+      "conclusion": "The Lean map agrees with the entrywise product of the input and the projector onto the chosen vector.",
+      "definitions": "The diagonal-conjugated matrix has entries given by multiplying the input entry by the corresponding vector entry and conjugate vector entry.",
+      "dependencies": "Equation Six gives the Hadamard product and Equation Seven supplies the vectors used in that projector.",
+      "hypotheses": "The normalized coefficients and orthonormal modes give a unit vector and hence a rank-one orthogonal projector.",
+      "nonvacuity": "A unit vector has a nonzero coordinate, so its outer product is a nonzero projector.",
+      "quantifiers": "For a chosen unit vector the Hadamard map applies to every matrix of the same size.",
+      "scope_and_credit": "The authors’ projector term is realized via diagonal conjugation with the same conjugation on the column index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Block count one recovers the unamplified condition and there is no upper bound on block count.",
+      "clause": "positivity-and-amplification",
+      "conclusion": "The output is positive semidefinite whenever a tested input is positive semidefinite, at the base or amplified size.",
+      "definitions": "Paired indices separate the block coordinates from within-block coordinates so each block receives the same linear map.",
+      "dependencies": "Page one defines positivity. The block construction expands the standard complete positivity used on pages one and two.",
+      "hypotheses": "The map is complex-linear on square complex matrices and the amplified test starts at block count one.",
+      "nonvacuity": "Identity matrices provide positive semidefinite inputs at the original size and at every tested block size.",
+      "quantifiers": "Positivity quantifies over every positive semidefinite input, and complete positivity quantifies over every positive block count.",
+      "scope_and_credit": "The test expresses the map property required for the projector subtraction and for all competitors in optimality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint is included. Zero leaves the nonoptimal original map and so cannot witness the complete conclusion.",
+      "clause": "bounded-subtraction-and-result",
+      "conclusion": "The scaled term is completely positive and the original map minus that same term is optimal.",
+      "definitions": "Real scalar multiplication on the Hadamard map is implemented through the real-to-complex embedding.",
+      "dependencies": "Equation Eight states nonnegativity and direction dependence, and Conjecture Four adds the stated upper bound and optimality.",
+      "hypotheses": "The coefficients are normalized and the subtraction amount lies between zero and the dimension minus shift count.",
+      "nonvacuity": "The interval has positive length because the shift count is below the dimension, leaving actual positive amounts to test.",
+      "quantifiers": "Each admissible pair admits coefficients and then a real scalar, which may depend on those chosen coefficients.",
+      "scope_and_credit": "The conjecture asks for an optimizing choice for every pair. The separately stated equator formula concerns a positivity threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero map is an allowed competitor and leaves the residual intact. The test imposes no rank condition on competitors.",
+      "clause": "optimality-of-residual",
+      "conclusion": "The residual is positive and admits no nonzero completely positive subtraction that preserves positivity.",
+      "definitions": "Optimality combines positivity of the residual with the vanishing of each completely positive map whose subtraction preserves positivity.",
+      "dependencies": "The optimality paragraph on page one provides the definition used for the resulting map in Conjecture Four.",
+      "hypotheses": "A competitor enters the test when it is completely positive and the difference is a positive map.",
+      "nonvacuity": "Once the residual is positive, the zero map meets both competitor conditions, so the implication has an admissible case.",
+      "quantifiers": "For the proposed residual map the criterion quantifies over every complex-linear competing subtraction.",
+      "scope_and_credit": "The authors treat extremality separately in their final paragraph. The residual here satisfies the optimality criterion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66e161a4c49cd88417ff6c6e63fd62a155eefe41364e0842a89f1bd8a70b1e4f",
+  "repository": "lean4human/L4H-20261211-055710-7F48-RankOneFourierSubtractionForOptimalPositiveMaps",
+  "reviewer_operation": "site-review-ymLM-x04Aey0-dWHi0Xhs4o-wiCIcPQ6wfgRKvOEv9Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version gives the family and optimality on page one, the diagonal projection, cyclic successor, Fourier projector and subtraction conventions on page two, and the complete Conjecture Four on page ten. The nine clauses account for the full parameter range, the two base-map facts, the existential order and normalization, the scalar interval, complete positivity, and optimality against every further completely positive subtraction. The threshold statements and the concluding extremality questions have distinct source locations and independent conclusions.",
+  "source_digest": "1386044539a58e5bcfcd569314f6c01f752c90596d1078d74a12bb4f65551a1a",
+  "target_id": "proposition"
+}
