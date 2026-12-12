@@ -24,6 +24,30 @@
           "value": "询问是否总能减去一个系数有界的秩一投影逐项乘积项，使余映射保持正性且无法再减去任何非零完全正映射。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive shift count and strict dimension bound imply a nonzero dimension. At greatest common divisor two there is one Fourier mode. Both endpoints of the scalar interval are written in the target. Nonoptimality rules out zero as a successful witness.",
+        "correspondence": {
+          "conclusion": "The original map is positive and nonoptimal. There exists one normalized direction and a real scalar for which the scaled Hadamard map is completely positive and subtracting it yields an optimal positive map.",
+          "correspondence": "The zero-based successor realizes the cyclic shift. Substituting the primitive root in Equation Seven gives the stated exponential phase. Conjugation by the diagonal matrix of vector coordinates equals the projector Hadamard map entry by entry.",
+          "definitions": "Page one defines positivity and optimality. Equations Three through Eight give the cyclic map, its diagonal projection, the Hadamard map, the Fourier directions, and the parameterized subtraction. The target expands complete positivity into its standard block test.",
+          "hypotheses": "For all integer matrix sizes and shift counts, the shift count is positive and below the matrix size, with greatest common divisor at least two. The chosen coefficients are complex with squared norms summing to one. The chosen real scalar lies in the closed interval from zero to matrix size minus shift count.",
+          "reviewer": "site-review-ymLM-x04Aey0-dWHi0Xhs4o-wiCIcPQ6wfgRKvOEv9Y",
+          "scope": "The authors separately pose the fixed subtraction for greatest common divisor two, the threshold assertions for greatest common divisor three, and extremality questions. The frozen proposition encodes the existential optimization in Conjecture Four.",
+          "source_statement": "Page ten of the first arXiv version poses Conjecture Four for every admissible pair with greatest common divisor at least two. It records nonoptimality and asks for optimization by one completely positive projector subtraction."
+        },
+        "dependencies": "Mathlib supplies complex numbers, finite cyclic indices, matrix linear maps, conjugate transpose and positive semidefiniteness. The target defines the cyclic map, block amplification and optimality directly. The paper credits reference thirty-one for the base-map nonoptimality.",
+        "domains": "Dimensions, shift counts and positive amplification sizes are natural numbers. Matrix entries and Fourier coefficients are complex. Subtraction sizes are real, and positive maps act on complex square matrices.",
+        "evidence": {
+          "audit_sha256": "e6b8524065bfcb0051554400b4865b14556931f4171e0780be9784b9474d0d5e",
+          "owner_pull_request": 2,
+          "proposal_sha256": "66e161a4c49cd88417ff6c6e63fd62a155eefe41364e0842a89f1bd8a70b1e4f"
+        },
+        "nonvacuity": "Dimension four and shift count two satisfy the outer hypotheses. Every admissible pair has a Fourier mode available and a scalar interval of positive length. Optimality of the resulting map is the substantive existential condition.",
+        "preparer": "site-publication-f0fd6e8cc53a716fc54e040634506c1d3b6c6a21",
+        "reviewer": "site-review-ymLM-x04Aey0-dWHi0Xhs4o-wiCIcPQ6wfgRKvOEv9Y",
+        "source_sha256": "1386044539a58e5bcfcd569314f6c01f752c90596d1078d74a12bb4f65551a1a",
+        "target_digest": "39c311581c5ae18bfdb85425e70cd846c0ed7e74ad21c86381d17bc035b32570"
+      },
       "source": {
         "authors": [
           "Anindita Bera",
@@ -36,7 +60,7 @@
         "revision": "f0fd6e8cc53a716fc54e040634506c1d3b6c6a21",
         "sha256": "1386044539a58e5bcfcd569314f6c01f752c90596d1078d74a12bb4f65551a1a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39c311581c5ae18bfdb85425e70cd846c0ed7e74ad21c86381d17bc035b32570"
     }
   }
