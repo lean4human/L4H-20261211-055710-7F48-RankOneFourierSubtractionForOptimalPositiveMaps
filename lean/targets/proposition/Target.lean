@@ -32,7 +32,7 @@ def wishpool_target_prop : Prop :=
       positive f ∧ ∀ g : M →ₗ[ℂ] M, completelyPositive g → positive (f - g) → g = 0
     positive tau ∧ ¬ optimal tau ∧
       ∃ α : Fin (d - 1) → ℂ, (∑ r, ‖α r‖ ^ 2) = 1 ∧
-        ∃ λv : ℝ, 0 ≤ λv ∧ λv ≤ (n : ℝ) - (k : ℝ) ∧
+        ∃ lambdaV : ℝ, 0 ≤ lambdaV ∧ lambdaV ≤ (n : ℝ) - (k : ℝ) ∧
           let v : Fin n → ℂ := fun j => ∑ r, α r * fourier r j
-          let subtraction := (λv : ℂ) • hadamard v
+          let subtraction := (lambdaV : ℂ) • hadamard v
           completelyPositive subtraction ∧ optimal (tau - subtraction)
