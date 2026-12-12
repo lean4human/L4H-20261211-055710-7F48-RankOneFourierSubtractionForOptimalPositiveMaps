@@ -33,11 +33,11 @@
         "locator": "Page ten, conclusions, Conjecture Four. The introduction on pages one and two defines optimality, the map and the subtraction in Equations Three through Eight.",
         "path": "README.md",
         "prior_credit": "Bera, Sarbicki and Chruściński proposed the rank-one optimization in this preprint. The introduction credits their earlier paper, listed as reference thirty-one, for the nonoptimality of the original map when the greatest common divisor exceeds one.",
-        "revision": "dea5fc3c301d8f685b3ff55e90af2268cf6f0ffe",
-        "sha256": "fa7f2ac74b7c025d6ea28d8323014e52932fad04f1237f616aac5dc8568683db"
+        "revision": "f0fd6e8cc53a716fc54e040634506c1d3b6c6a21",
+        "sha256": "1386044539a58e5bcfcd569314f6c01f752c90596d1078d74a12bb4f65551a1a"
       },
       "state": "preparing",
-      "target_digest": "eaafe4ed0473f2516ef57043706aa52f968805fd56d0b03bb0c1ac785654e9bd"
+      "target_digest": "39c311581c5ae18bfdb85425e70cd846c0ed7e74ad21c86381d17bc035b32570"
     }
   }
 }
