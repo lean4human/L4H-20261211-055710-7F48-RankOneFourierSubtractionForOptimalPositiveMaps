@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n,k$ with $1\\le k<n$ and $d=\\gcd(n,k)\\ge 2$",
+      "id": "parameter-domain",
+      "lean_fragment": "  ∀ (n k : ℕ) [NeZero n], 1 ≤ k → k < n → 2 ≤ Nat.gcd n k →\n    let d := Nat.gcd n k\n    let M := Matrix (Fin n) (Fin n) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in the algebra $M_n(\\mathbb C)$ of complex matrices. Write $X\\succeq0$ for positive semidefiniteness and let $\\varepsilon$ keep the diagonal entries and zero the off-diagonal entries. In the standard basis indexed from zero, let $Se_j=e_{j+1\\bmod n}$. The maps and Fourier vectors are defined by\n$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^k\\varepsilon\\bigl(S^iX(S^i)^*\\bigr)-X,\\qquad\n(v_r)_j=\\frac{1}{\\sqrt n}\\exp\\!\\left(\\frac{2\\pi\\mathrm{i}rj}{d}\\right),\n$$",
+      "id": "base-map",
+      "lean_fragment": "    let M := Matrix (Fin n) (Fin n) ℂ\n    let diagonalPart : M →ₗ[ℂ] M :=\n      Matrix.diagonalLinearMap (Fin n) ℂ ℂ ∘ₗ Matrix.diagLinearMap (Fin n) ℂ ℂ\n    let shift : M := Matrix.of fun a b : Fin n => if a = b + 1 then 1 else 0\n    let tau : M →ₗ[ℂ] M :=\n      ((n : ℂ) - (k : ℂ)) • diagonalPart +\n        (∑ i ∈ Finset.Icc 1 k, diagonalPart ∘ₗ\n          (LinearMap.mulLeft ℂ (shift ^ i) ∘ₗ LinearMap.mulRight ℂ ((shift ^ i)ᴴ))) -\n        LinearMap.id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of integers $n,k$ with $1\\le k<n$ and $d=\\gcd(n,k)\\ge 2$, the positive map $\\tau_{n,k}$ is known to be nonoptimal.",
+      "id": "original-map-status",
+      "lean_fragment": "    positive tau ∧ ¬ optimal tau ∧\n      ∃ α : Fin (d - 1) → ℂ, (∑ r, ‖α r‖ ^ 2) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(v_r)_j=\\frac{1}{\\sqrt n}\\exp\\!\\left(\\frac{2\\pi\\mathrm{i}rj}{d}\\right),\n$$\nwhere $1\\le r\\le d-1$ and $0\\le j\\le n-1$. The $v_r$ are orthonormal.",
+      "id": "fourier-vectors",
+      "lean_fragment": "    let fourier (r : Fin (d - 1)) (j : Fin n) : ℂ :=\n      Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((r.val + 1 : ℕ) : ℂ) *\n        (j.val : ℂ) / (d : ℂ)) / (Real.sqrt (n : ℝ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such pair there exist complex coefficients $\\alpha_1,\\ldots,\\alpha_{d-1}$ with $\\sum_{r=1}^{d-1}|\\alpha_r|^2=1$ and a real subtraction parameter $\\lambda_v$ with $0\\le\\lambda_v\\le n-k$. For\n$$\nv=\\sum_{r=1}^{d-1}\\alpha_r v_r,\n$$",
+      "id": "normalized-direction",
+      "lean_fragment": "      ∃ α : Fin (d - 1) → ℂ, (∑ r, ‖α r‖ ^ 2) = 1 ∧\n        ∃ lambdaV : ℝ, 0 ≤ lambdaV ∧ lambdaV ≤ (n : ℝ) - (k : ℝ) ∧\n          let v : Fin n → ℂ := fun j => ∑ r, α r * fourier r j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the resulting unit vector $v$, the projection is $vv^*$ and $H_v(X)=(vv^*)\\circ X$, where $\\circ$ denotes the entrywise product.",
+      "id": "rank-one-hadamard-map",
+      "lean_fragment": "    let hadamard (v : Fin n → ℂ) : M →ₗ[ℂ] M :=\n      LinearMap.mulLeft ℂ (Matrix.diagonal v) ∘ₗ LinearMap.mulRight ℂ ((Matrix.diagonal v)ᴴ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complex-linear map is positive if it preserves positive semidefiniteness. It is completely positive if for every integer $m\\ge1$ its amplification $\\mathrm{id}_{M_m(\\mathbb C)}\\otimes\\Phi$, which applies $\\Phi$ to each block, is positive.",
+      "id": "positivity-and-amplification",
+      "lean_fragment": "    let positive (f : M →ₗ[ℂ] M) : Prop :=\n      ∀ X : M, X.PosSemidef → (f X).PosSemidef\n    let blockMatrix (m : ℕ) := Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ\n    let amplify (m : ℕ) (f : M →ₗ[ℂ] M) (X : blockMatrix m) : blockMatrix m :=\n      Matrix.of fun a b : Fin m × Fin n =>\n        f (Matrix.of fun i j : Fin n => X (a.1, i) (b.1, j)) a.2 b.2\n    let completelyPositive (f : M →ₗ[ℂ] M) : Prop :=\n      ∀ m : ℕ, 0 < m → ∀ X : blockMatrix m, X.PosSemidef → (amplify m f X).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a real subtraction parameter $\\lambda_v$ with $0\\le\\lambda_v\\le n-k$. For\n$$\nv=\\sum_{r=1}^{d-1}\\alpha_r v_r,\n$$\nthe term $\\lambda_v H_v$ is completely positive and the residual map $\\tau_{n,k}-\\lambda_v H_v$ is optimal. The subtraction parameter may depend on the chosen coefficients.",
+      "id": "bounded-subtraction-and-result",
+      "lean_fragment": "        ∃ lambdaV : ℝ, 0 ≤ lambdaV ∧ lambdaV ≤ (n : ℝ) - (k : ℝ) ∧\n          let v : Fin n → ℂ := fun j => ∑ r, α r * fourier r j\n          let subtraction := (lambdaV : ℂ) • hadamard v\n          completelyPositive subtraction ∧ optimal (tau - subtraction)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive map $\\Phi$ is optimal if every completely positive map $\\Psi$ for which $\\Phi-\\Psi$ is positive is the zero map.",
+      "id": "optimality-of-residual",
+      "lean_fragment": "    let optimal (f : M →ₗ[ℂ] M) : Prop :=\n      positive f ∧ ∀ g : M →ₗ[ℂ] M, completelyPositive g → positive (f - g) → g = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0fd6e8cc53a716fc54e040634506c1d3b6c6a21",
+  "reading": {
+    "en": {
+      "contribution": "The target states the conjecture for every admissible matrix size and shift count. It chooses normalized complex Fourier coefficients and a real subtraction size between zero and the matrix size minus the shift count. Block amplification defines complete positivity, and optimality rules out every further nonzero completely positive subtraction.",
+      "credit": "Anindita Bera, Gniewomir Sarbicki and Dariusz Chruściński posed Conjecture Four in the first version of their 2023 preprint. The same authors established nonoptimality in this parameter range in the earlier paper cited as reference thirty-one.",
+      "motivation": "When matrix size and shift count have a common divisor greater than one, the original map admits a nonzero completely positive subtraction. The authors ask whether a single rank-one projector from the Fourier span can make the resulting map optimal.",
+      "statement": "For every pair of integers $n,k$ with $1\\le k<n$ and $d=\\gcd(n,k)\\ge 2$, the positive map $\\tau_{n,k}$ is known to be nonoptimal. The conjecture asserts that for every such pair there exist complex coefficients $\\alpha_1,\\ldots,\\alpha_{d-1}$ with $\\sum_{r=1}^{d-1}|\\alpha_r|^2=1$ and a real subtraction parameter $\\lambda_v$ with $0\\le\\lambda_v\\le n-k$. For\n$$\nv=\\sum_{r=1}^{d-1}\\alpha_r v_r,\n$$\nthe term $\\lambda_v H_v$ is completely positive and the residual map $\\tau_{n,k}-\\lambda_v H_v$ is optimal. The subtraction parameter may depend on the chosen coefficients.",
+      "title": "Bera, Sarbicki and Chruściński’s fourth conjecture on rank-one subtraction"
+    },
+    "zh": {
+      "contribution": "目标对每组允许的矩阵维数和移位次数断言，存在归一化的复傅里叶系数和一个实减除量，其下界为零，上界为维数减移位次数。完全正性由各阶逐块放大定义，最优性要求每个仍能保持正性的完全正减项都为零。",
+      "credit": "Anindita Bera、Gniewomir Sarbicki 和 Dariusz Chruściński 在二〇二三年预印本第一版提出猜想四。原映射在这一参数范围内的非最优性由三位作者在第三十一条参考文献所列的早期论文中确立。",
+      "motivation": "当矩阵维数和移位次数的最大公因数大于一时，原映射允许减去非零完全正映射。作者询问，能否用傅里叶子空间中的一个秩一投影构造减项，使余映射达到最优。",
+      "statement": "对任意满足 $1\\le k<n$ 且 $d=\\gcd(n,k)\\ge 2$ 的整数 $n,k$，正映射 $\\tau_{n,k}$ 已知并非最优。原猜想断言，对每一组这样的参数，存在复系数 $\\alpha_1,\\ldots,\\alpha_{d-1}$ 满足 $\\sum_{r=1}^{d-1}|\\alpha_r|^2=1$，以及实减除参数 $\\lambda_v$ 满足 $0\\le\\lambda_v\\le n-k$。令\n$$\nv=\\sum_{r=1}^{d-1}\\alpha_r v_r,\n$$\n则减除项 $\\lambda_v H_v$ 完全正，且余映射 $\\tau_{n,k}-\\lambda_v H_v$ 最优。减除参数可以依赖所选系数。",
+      "title": "Bera、Sarbicki 和 Chruściński 关于秩一减除的第四个猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055710-7F48-RankOneFourierSubtractionForOptimalPositiveMaps",
+  "review_scope": {
+    "boundary_cases": "The positive shift count and strict dimension bound imply a nonzero dimension. At greatest common divisor two there is one Fourier mode. Both endpoints of the scalar interval are written in the target. Nonoptimality rules out zero as a successful witness.",
+    "correspondence": {
+      "conclusion": "The original map is positive and nonoptimal. There exists one normalized direction and a real scalar for which the scaled Hadamard map is completely positive and subtracting it yields an optimal positive map.",
+      "correspondence": "The zero-based successor realizes the cyclic shift. Substituting the primitive root in Equation Seven gives the stated exponential phase. Conjugation by the diagonal matrix of vector coordinates equals the projector Hadamard map entry by entry.",
+      "definitions": "Page one defines positivity and optimality. Equations Three through Eight give the cyclic map, its diagonal projection, the Hadamard map, the Fourier directions, and the parameterized subtraction. The target expands complete positivity into its standard block test.",
+      "hypotheses": "For all integer matrix sizes and shift counts, the shift count is positive and below the matrix size, with greatest common divisor at least two. The chosen coefficients are complex with squared norms summing to one. The chosen real scalar lies in the closed interval from zero to matrix size minus shift count.",
+      "reviewer": "site-review-ymLM-x04Aey0-dWHi0Xhs4o-wiCIcPQ6wfgRKvOEv9Y",
+      "scope": "The authors separately pose the fixed subtraction for greatest common divisor two, the threshold assertions for greatest common divisor three, and extremality questions. The frozen proposition encodes the existential optimization in Conjecture Four.",
+      "source_statement": "Page ten of the first arXiv version poses Conjecture Four for every admissible pair with greatest common divisor at least two. It records nonoptimality and asks for optimization by one completely positive projector subtraction."
+    },
+    "dependencies": "Mathlib supplies complex numbers, finite cyclic indices, matrix linear maps, conjugate transpose and positive semidefiniteness. The target defines the cyclic map, block amplification and optimality directly. The paper credits reference thirty-one for the base-map nonoptimality.",
+    "domains": "Dimensions, shift counts and positive amplification sizes are natural numbers. Matrix entries and Fourier coefficients are complex. Subtraction sizes are real, and positive maps act on complex square matrices.",
+    "nonvacuity": "Dimension four and shift count two satisfy the outer hypotheses. Every admissible pair has a Fourier mode available and a scalar interval of positive length. Optimality of the resulting map is the substantive existential condition.",
+    "preparer": "site-publication-f0fd6e8cc53a716fc54e040634506c1d3b6c6a21",
+    "reviewer": "site-review-ymLM-x04Aey0-dWHi0Xhs4o-wiCIcPQ6wfgRKvOEv9Y",
+    "source_sha256": "1386044539a58e5bcfcd569314f6c01f752c90596d1078d74a12bb4f65551a1a",
+    "target_digest": "39c311581c5ae18bfdb85425e70cd846c0ed7e74ad21c86381d17bc035b32570"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anindita Bera",
+      "Gniewomir Sarbicki",
+      "Dariusz Chruściński"
+    ],
+    "locator": "Page ten, conclusions, Conjecture Four. The introduction on pages one and two defines optimality, the map and the subtraction in Equations Three through Eight.",
+    "path": "README.md",
+    "prior_credit": "Bera, Sarbicki and Chruściński proposed the rank-one optimization in this preprint. The introduction credits their earlier paper, listed as reference thirty-one, for the nonoptimality of the original map when the greatest common divisor exceeds one.",
+    "revision": "f0fd6e8cc53a716fc54e040634506c1d3b6c6a21",
+    "sha256": "1386044539a58e5bcfcd569314f6c01f752c90596d1078d74a12bb4f65551a1a"
+  },
+  "source_digest": "1386044539a58e5bcfcd569314f6c01f752c90596d1078d74a12bb4f65551a1a",
+  "sources": {
+    "README.md": {
+      "sha256": "1386044539a58e5bcfcd569314f6c01f752c90596d1078d74a12bb4f65551a1a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) [NeZero n], 1 ≤ k → k < n → 2 ≤ Nat.gcd n k →\n    let d := Nat.gcd n k\n    let M := Matrix (Fin n) (Fin n) ℂ\n    let diagonalPart : M →ₗ[ℂ] M :=\n      Matrix.diagonalLinearMap (Fin n) ℂ ℂ ∘ₗ Matrix.diagLinearMap (Fin n) ℂ ℂ\n    let shift : M := Matrix.of fun a b : Fin n => if a = b + 1 then 1 else 0\n    let tau : M →ₗ[ℂ] M :=\n      ((n : ℂ) - (k : ℂ)) • diagonalPart +\n        (∑ i ∈ Finset.Icc 1 k, diagonalPart ∘ₗ\n          (LinearMap.mulLeft ℂ (shift ^ i) ∘ₗ LinearMap.mulRight ℂ ((shift ^ i)ᴴ))) -\n        LinearMap.id\n    let fourier (r : Fin (d - 1)) (j : Fin n) : ℂ :=\n      Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((r.val + 1 : ℕ) : ℂ) *\n        (j.val : ℂ) / (d : ℂ)) / (Real.sqrt (n : ℝ) : ℂ)\n    let hadamard (v : Fin n → ℂ) : M →ₗ[ℂ] M :=\n      LinearMap.mulLeft ℂ (Matrix.diagonal v) ∘ₗ LinearMap.mulRight ℂ ((Matrix.diagonal v)ᴴ)\n    let positive (f : M →ₗ[ℂ] M) : Prop :=\n      ∀ X : M, X.PosSemidef → (f X).PosSemidef\n    let blockMatrix (m : ℕ) := Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ\n    let amplify (m : ℕ) (f : M →ₗ[ℂ] M) (X : blockMatrix m) : blockMatrix m :=\n      Matrix.of fun a b : Fin m × Fin n =>\n        f (Matrix.of fun i j : Fin n => X (a.1, i) (b.1, j)) a.2 b.2\n    let completelyPositive (f : M →ₗ[ℂ] M) : Prop :=\n      ∀ m : ℕ, 0 < m → ∀ X : blockMatrix m, X.PosSemidef → (amplify m f X).PosSemidef\n    let optimal (f : M →ₗ[ℂ] M) : Prop :=\n      positive f ∧ ∀ g : M →ₗ[ℂ] M, completelyPositive g → positive (f - g) → g = 0\n    positive tau ∧ ¬ optimal tau ∧\n      ∃ α : Fin (d - 1) → ℂ, (∑ r, ‖α r‖ ^ 2) = 1 ∧\n        ∃ lambdaV : ℝ, 0 ≤ lambdaV ∧ lambdaV ≤ (n : ℝ) - (k : ℝ) ∧\n          let v : Fin n → ℂ := fun j => ∑ r, α r * fourier r j\n          let subtraction := (lambdaV : ℂ) • hadamard v\n          completelyPositive subtraction ∧ optimal (tau - subtraction)\n",
+    "state": "preparing",
+    "target_digest": "39c311581c5ae18bfdb85425e70cd846c0ed7e74ad21c86381d17bc035b32570"
+  },
+  "target_id": "proposition"
+}
